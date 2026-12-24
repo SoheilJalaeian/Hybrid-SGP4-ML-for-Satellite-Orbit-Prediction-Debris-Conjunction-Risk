@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OrbitLab · SGP4 + ML</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="snapshot.js"></script>
+  <script defer src="textures.js"></script>
+  <script defer src="globe.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#overview" aria-label="OrbitLab home">
+      <svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor">
+        <circle cx="24" cy="24" r="15" stroke-width="3"/>
+        <ellipse cx="24" cy="24" rx="24" ry="7" transform="rotate(-36 24 24)" stroke-width="2.4"/>
+        <circle cx="36" cy="9" r="4.4" stroke="#0b111d" stroke-width="2" fill="currentColor"/>
+      </svg>OrbitLab
+    </a>
+    <nav aria-label="Main navigation"></nav>
+    <div class="status"><i></i>Frozen snapshot</div>
+    <button class="icon" id="about" title="Project information" aria-label="Project information"></button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="heading">
+    <div><h1></h1><div id="subtitle"></div></div>
+    <div class="actions">
+      <button class="btn" id="details">Run details</button>
+      <button class="btn primary" id="export">Export data</button>
+    </div>
+  </section>
+  <section id="content"></section>
+  <footer><span>OrbitLab &nbsp; / &nbsp; Hybrid SGP4 + ML</span><span>Research use only · All times UTC</span></footer>
+</main>
+<dialog aria-labelledby="dialog-title"><div class="panel-head"><h2 id="dialog-title"></h2><button class="icon" id="close" aria-label="Close"></button></div><section id="modal"></section></dialog>
+<div id="tip" role="tooltip" hidden></div>
+</body>
+</html>

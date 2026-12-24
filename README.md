@@ -1,8 +1,24 @@
 # Hybrid SGP4 and machine learning
 
-[Read the results](outputs/REPORT.md) · [Inspect the source manifest](outputs/sources.json) · [Review the design](ROADMAP.md)
+[Interactive dashboard](dashboard/index.html) · [Preview and setup](#interactive-dashboard) · [Read the results](outputs/REPORT.md) · [Inspect the source manifest](outputs/sources.json) · [Review the design](ROADMAP.md)
 
 This CPU research prototype asks how closely an older orbit fit predicts a later one, how useful early conjunction messages are, and which sampled satellites and fragments pass close together in a six-hour simulation. The three experiments use different data. The event model never scores a catalog pair. All times are UTC.
+
+## Interactive dashboard
+
+GitHub displays the HTML source. To use the dashboard, [download the repository ZIP](https://github.com/SoheilJalaeian/Hybrid-SGP4-ML-for-Satellite-Orbit-Prediction-Debris-Conjunction-Risk/archive/refs/heads/main.zip) and extract it, or use your existing clone. Open [dashboard/index.html](dashboard/index.html) in a browser and keep the dashboard folder together. The saved results, globe and charts work offline without a server or Python.
+
+[![OrbitLab dashboard showing the frozen run](dashboard/preview.png)](dashboard/index.html)
+
+- **Overview** lets you drag or rotate the globe with the arrow keys, zoom, switch layers and scrub through the simulation. Hover over objects for names and IDs. The first two small charts show element ages in two-hour bins up to 48 hours. The others show counts and minimum distances by time, omitting empty intervals from the minimum.
+- **Conjunctions** filters flagged pairs by name, NORAD ID or distance. Select a row and choose **Show on globe** to jump to closest approach. The display uses interpolated, kilometre-rounded SGP4 positions sampled every two minutes, illustrative lighting and 3.8× altitude exaggeration. The globe includes all flagged objects plus a seeded subset of the sample. The tables use the original refined results.
+- **Orbit forecasts** compares four methods on the test set. Select a satellite to see its errors and weekly medians, grouped by UTC forecast origin. The resampling interval applies to the pooled test set.
+- **Risk model** explores how the logistic cutoff affects historical ESA test events. Reset restores the validation cutoff. This control never changes the trained model or the catalog screen.
+- **Export data** downloads the selected approach rows, forecast errors, altitude counts or ESA test scores as CSV. The metrics JSON always contains the saved run values.
+
+After building or replaying the project, run `.\.venv\Scripts\python.exe build_dashboard.py --out outputs` from the repository root to replace `dashboard/snapshot.js`. Substitute the replay directory for `outputs` to visualize that run. The builder verifies the consumed table and catalog hashes against the run file. Reload the page after rebuilding. The preview image shows the original snapshot.
+
+Earth day, night and cloud maps from [Solar System Scope](https://www.solarsystemscope.com/textures/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) are bundled in `textures.js` and combined with custom shading. [Inter](https://rsms.me/inter/) is bundled under the [SIL Open Font License](dashboard/OFL.txt). ESA event data attribution and processing details appear below.
 
 ## Run on Windows
 
@@ -14,7 +30,7 @@ The build below updates the tracked report and figures in `outputs/` using the l
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe run.py --fetch --config config.json --out outputs
-.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m pytest tests -q
 .\.venv\Scripts\python.exe run.py --offline --replay outputs/run.json --out replay
 ```
 
