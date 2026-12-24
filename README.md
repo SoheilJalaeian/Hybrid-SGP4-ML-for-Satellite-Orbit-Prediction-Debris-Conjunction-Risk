@@ -1,14 +1,14 @@
 # Hybrid SGP4 and machine learning
 
-[Interactive dashboard](dashboard/index.html) · [Preview and setup](#interactive-dashboard) · [Read the results](outputs/REPORT.md) · [Inspect the source manifest](outputs/sources.json) · [Review the design](ROADMAP.md)
+[Download OrbitLab (ZIP)](https://github.com/SoheilJalaeian/Hybrid-SGP4-ML-for-Satellite-Orbit-Prediction-Debris-Conjunction-Risk/releases/download/v0.1.0/OrbitLab-dashboard.zip) · [Releases](https://github.com/SoheilJalaeian/Hybrid-SGP4-ML-for-Satellite-Orbit-Prediction-Debris-Conjunction-Risk/releases) · [Preview and setup](#interactive-dashboard) · [Read the results](outputs/REPORT.md) · [Inspect the source manifest](outputs/sources.json) · [Review the design](ROADMAP.md)
 
 This CPU research prototype asks how closely an older orbit fit predicts a later one, how useful early conjunction messages are, and which sampled satellites and fragments pass close together in a six-hour simulation. The three experiments use different data. The event model never scores a catalog pair. All times are UTC.
 
 ## Interactive dashboard
 
-GitHub displays the HTML source. To use the dashboard, [download the repository ZIP](https://github.com/SoheilJalaeian/Hybrid-SGP4-ML-for-Satellite-Orbit-Prediction-Debris-Conjunction-Risk/archive/refs/heads/main.zip) and extract it, or use your existing clone. Open [dashboard/index.html](dashboard/index.html) in a browser and keep the dashboard folder together. The saved results, globe and charts work offline without a server or Python.
+[Download OrbitLab v0.1.0](https://github.com/SoheilJalaeian/Hybrid-SGP4-ML-for-Satellite-Orbit-Prediction-Debris-Conjunction-Risk/releases/download/v0.1.0/OrbitLab-dashboard.zip), extract the ZIP and open `OrbitLab/index.html` in your browser. If you cloned the repository, open `dashboard/index.html` instead. Keep the files in that folder together. The saved results, globe and charts work offline without a server or Python.
 
-[![OrbitLab dashboard showing the frozen run](dashboard/preview.png)](dashboard/index.html)
+[![OrbitLab dashboard showing the frozen run](dashboard/preview.png)](https://github.com/SoheilJalaeian/Hybrid-SGP4-ML-for-Satellite-Orbit-Prediction-Debris-Conjunction-Risk/releases/tag/v0.1.0)
 
 - **Overview** lets you drag or rotate the globe with the arrow keys, zoom, switch layers and scrub through the simulation. Hover over objects for names and IDs. The first two small charts show element ages in two-hour bins up to 48 hours. The others show counts and minimum distances by time, omitting empty intervals from the minimum.
 - **Conjunctions** filters flagged pairs by name, NORAD ID or distance. Select a row and choose **Show on globe** to jump to closest approach. The display uses interpolated, kilometre-rounded SGP4 positions sampled every two minutes, illustrative lighting and 3.8× altitude exaggeration. The globe includes all flagged objects plus a seeded subset of the sample. The tables use the original refined results.
