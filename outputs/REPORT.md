@@ -33,7 +33,7 @@ The selected correction improved 533 individual pairs. Resampling 24 blocks of u
 
 **Selection.** Validation median/p90 in km were SGP4 0.3949/2.0091, Training bias 0.3936/2.0168, Orbit ML 0.3939/1.9211, Orbit + weather 0.3732/1.7866. Orbit + weather had the lower ML median. The project rule requires a lower median than SGP4 and at most a 5% increase in p90. It selected Orbit + weather for this benchmark. The training median signed offset was +0.02528 km.
 
-From 2001-01-01 to 2004-01-01 (exclusive), 6,475 pairs had a median lead of 24.72 h (range 18.13–29.67). Both epochs had to fall in the same time partition. [Paired vectors and errors](forecasts.csv) · [Model settings and splits](run.json)
+From 2001-01-01 to 2004-01-01 (exclusive), 6,475 pairs had a median lead of 24.72 h (range 18.13–29.67). Both epochs had to fall in the same time partition. Local outputs include paired vectors and errors in `forecasts.csv` and model settings and splits in `run.json`.
 
 **Check one pair.** For Landsat 5 at 2001-01-01 03:46:15.369312+00:00, the later epoch is 2001-01-02 04:29:30.819264+00:00 (24.720958 h later). Propagating both fits to that later instant gives 0.340383 km of 3D disagreement and a signed transverse target of -0.340127 km. This is an example from the training data.
 
@@ -52,7 +52,7 @@ Predictors use messages available at least 48 hours before closest approach. The
 
 **Example.** Event 168 had 15 eligible messages. Its last early log₁₀ risk was -4.937 at 2.193 days. The classifier scored 0.8928 and did not alert. The final assessment was -5.020 at 0.168 days, a positive label.
 
-With only 10 test positives, one event moves recall by 10 percentage points. In a separate 5-fold check over all eligible events, the early rule caught 48 of 67 positives and logistic regression caught 35. Each fold chose its threshold inside its development data. [Held-out fold scores](oof.csv) · [Event table](events.csv)
+With only 10 test positives, one event moves recall by 10 percentage points. In a separate 5-fold check over all eligible events, the early rule caught 48 of 67 positives and logistic regression caught 35. Each fold chose its threshold inside its development data. The local build saves fold scores in `oof.csv` and event data in `events.csv`.
 
 ![Precision and recall for the two rankings](figures/risk.png)
 
@@ -70,7 +70,7 @@ At **2026-12-24T02:47:28.052236+00:00** (UTC), the sample included 1,500 of 16,1
 
 ![Instantaneous counts by group](figures/bands.png)
 
-Altitude uses geocentric distance minus 6371 km. The chosen group sizes limit inference to this sample. Occupancy alone cannot quantify risk. [Sample](sample.csv) · [All bands](bands.csv)
+Altitude uses geocentric distance minus 6371 km. The chosen group sizes limit inference to this sample. Occupancy alone cannot quantify risk. The local build saves the sample in `sample.csv` and all bands in `bands.csv`.
 
 ## 4 · Which pairs pass within 10 km?
 
@@ -89,6 +89,6 @@ Altitude uses geocentric distance minus 6371 km. The chosen group sizes limit in
 | 51894 | 34451 | 2026-12-24 06:26:39.424 | 5.269 | 8.719 | 21.47 / 27.99 | yes |
 | 55053 | 34128 | 2026-12-24 07:24:22.319 | 6.276 | 15.188 | 21.75 / 29.17 | yes |
 
-[All refined candidates](approaches.csv). Times and distances are numerical estimates from these frozen elements. The speed buffer is a heuristic. The screen cannot guarantee safety. [Collision probability requires uncertainty and object size information](https://www.nasa.gov/cara/frequently-asked-questions/). No ESA score or historical ML correction was applied here.
+The local build saves all refined candidates in `approaches.csv`. Times and distances are numerical estimates from these frozen elements. The speed buffer is a heuristic. The screen cannot guarantee safety. [Collision probability requires uncertainty and object size information](https://www.nasa.gov/cara/frequently-asked-questions/). No ESA score or historical ML correction was applied here.
 
 [Input URLs, hashes and coverage](sources.json) · [Full metrics and exclusions](metrics.json) · [Reproduction guide](../README.md)

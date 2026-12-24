@@ -6,7 +6,9 @@ This CPU research prototype asks how closely an older orbit fit predicts a later
 
 ## Run on Windows
 
-From the project directory, use 64-bit Python 3.13 and PowerShell. The local delivery already contains the virtual environment, raw cache and outputs. For a new installation, run the first two commands before the experiment.
+The repository includes the source, tests, pinned dependencies, configuration and a frozen report with figures, metrics and source metadata. A fresh clone can display those results immediately. To build the local tables and models, use 64-bit Python 3.13 and PowerShell from the project directory.
+
+The build below updates the tracked report and figures in `outputs/` using the latest available catalog. To keep the committed snapshot unchanged, work in a separate clone. Exact replay of the published snapshot requires the original local cache and run file.
 
 ```powershell
 py -3.13 -m venv .venv

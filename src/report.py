@@ -127,7 +127,7 @@ The selected correction improved {ss['paired_wins']:,} individual pairs. Resampl
 
 **Selection.** Validation median/p90 in km were {val}. {METHODS[selected]} had the lower ML median. The project rule requires a lower median than SGP4 and at most a {fc['max_p90_increase']:.0%} increase in p90. It selected {METHODS[f['recommended']]} for this benchmark. The training median signed offset was {f['bias_km']:+.5f} km.
 
-From {fc['start']} to {fc['end_exclusive']} (exclusive), {int(lead['count']):,} pairs had a median lead of {lead['50%']:.2f} h (range {lead['min']:.2f}–{lead['max']:.2f}). Both epochs had to fall in the same time partition. [Paired vectors and errors](forecasts.csv) · [Model settings and splits](run.json)
+From {fc['start']} to {fc['end_exclusive']} (exclusive), {int(lead['count']):,} pairs had a median lead of {lead['50%']:.2f} h (range {lead['min']:.2f}–{lead['max']:.2f}). Both epochs had to fall in the same time partition. Local outputs include paired vectors and errors in `forecasts.csv` and model settings and splits in `run.json`.
 
 **Check one pair.** For {NAMES[str(example.norad)]} at {example.origin}, the later epoch is {example.reference} ({example.lead_h:.6f} h later). Propagating both fits to that later instant gives {example.sgp4_error_km:.6f} km of 3D disagreement and a signed transverse target of {example.target_km:+.6f} km. This is an example from the training data.
 
@@ -145,7 +145,7 @@ Predictors use messages available at least {rc['early_days']*24} hours before cl
 
 **Example.** Event {event.name} had {int(event.available)} eligible messages. Its last early log₁₀ risk was {event.early_risk:.3f} at {event.early_days:.3f} days. The classifier scored {event.score:.4f} and {'alerted' if event.model_alert else 'did not alert'}. The final assessment was {event.final_risk:.3f} at {event.final_days:.3f} days, a positive label.
 
-With only {int(events.high_risk.sum())} test positives, one event moves recall by {100/events.high_risk.sum():.0f} percentage points. In a separate {len(r['folds'])}-fold check over all eligible events, the early rule caught {fold_hits[0]} of {sum(v['sum'] for v in r['counts'].values())} positives and logistic regression caught {fold_hits[1]}. Each fold chose its threshold inside its development data. [Held-out fold scores](oof.csv) · [Event table](events.csv)
+With only {int(events.high_risk.sum())} test positives, one event moves recall by {100/events.high_risk.sum():.0f} percentage points. In a separate {len(r['folds'])}-fold check over all eligible events, the early rule caught {fold_hits[0]} of {sum(v['sum'] for v in r['counts'].values())} positives and logistic regression caught {fold_hits[1]}. Each fold chose its threshold inside its development data. The local build saves fold scores in `oof.csv` and event data in `events.csv`.
 
 ![Precision and recall for the two rankings](figures/risk.png)
 
@@ -161,7 +161,7 @@ At **{snapshot}** (UTC), the sample included {c['sizes'][GROUPS[0]]:,} of {c['av
 
 ![Instantaneous counts by group](figures/bands.png)
 
-Altitude uses geocentric distance minus {cfg['radius_km']:g} km. The chosen group sizes limit inference to this sample. Occupancy alone cannot quantify risk. [Sample](sample.csv) · [All bands](bands.csv)
+Altitude uses geocentric distance minus {cfg['radius_km']:g} km. The chosen group sizes limit inference to this sample. Occupancy alone cannot quantify risk. The local build saves the sample in `sample.csv` and all bands in `bands.csv`.
 
 ## 4 · Which pairs pass within {cc['threshold_km']} km?
 
@@ -171,7 +171,7 @@ Altitude uses geocentric distance minus {cfg['radius_km']:g} km. The chosen grou
 |---:|---:|---|---:|---:|---:|---|
 {closest}
 
-[All refined candidates](approaches.csv). Times and distances are numerical estimates from these frozen elements. The speed buffer is a heuristic. The screen cannot guarantee safety. [Collision probability requires uncertainty and object size information](https://www.nasa.gov/cara/frequently-asked-questions/). No ESA score or historical ML correction was applied here.
+The local build saves all refined candidates in `approaches.csv`. Times and distances are numerical estimates from these frozen elements. The speed buffer is a heuristic. The screen cannot guarantee safety. [Collision probability requires uncertainty and object size information](https://www.nasa.gov/cara/frequently-asked-questions/). No ESA score or historical ML correction was applied here.
 
 [Input URLs, hashes and coverage](sources.json) · [Full metrics and exclusions](metrics.json) · [Reproduction guide](../README.md)
 """
