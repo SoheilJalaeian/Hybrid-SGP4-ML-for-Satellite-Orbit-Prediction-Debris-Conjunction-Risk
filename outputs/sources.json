@@ -1,0 +1,102 @@
+{
+  "esa.zip": {
+    "url": "https://zenodo.org/records/4463683/files/Collision%20Avoidance%20Challenge%20-%20Dataset.zip?download=1",
+    "retrieved_utc": "2026-12-24T02:47:18.831878+00:00",
+    "server_date": "Thu, 24 Dec 2026 02:45:46 GMT",
+    "last_modified": null,
+    "bytes": 221128642,
+    "sha256": "df1500146705305006ea506eeccc97f5c2e9593928d6650c503c4f5b5529d0bb",
+    "md5": "d19dc8875229f2f6893253c38adddc87",
+    "rows": 162634,
+    "events": 13154,
+    "member": "Collision Avoidance Challenge - Dataset/kelvins_competition_data/train_data.zip/train_data.csv",
+    "dates": "2015-2019 per ESA, calendar dates anonymized",
+    "lead_days": [
+      -0.14980810185185187,
+      6.993832407407408
+    ]
+  },
+  "noaa-15.zip": {
+    "url": "https://celestrak.org/NORAD/archives/legacy/noaa-15.zip",
+    "retrieved_utc": "2026-12-24T02:47:20.066546+00:00",
+    "server_date": "Thu, 24 Dec 2026 02:47:17 GMT",
+    "last_modified": "Wed, 03 May 2017 03:07:41 GMT",
+    "bytes": 216114,
+    "sha256": "763e06597b21b8fc68701c0d99479bc509812d04177df007d0bc01cf2221f017",
+    "rows": 5318,
+    "wrong_designator": 1,
+    "duplicates": 217,
+    "conflicts": 217,
+    "norad": 25338,
+    "valid": 5100,
+    "first": "1998-05-13T16:07:50.920032+00:00",
+    "last": "2004-12-31T19:52:39.024480+00:00"
+  },
+  "noaa-16.zip": {
+    "url": "https://celestrak.org/NORAD/archives/legacy/noaa-16.zip",
+    "retrieved_utc": "2026-12-24T02:47:22.678808+00:00",
+    "server_date": "Thu, 24 Dec 2026 02:47:20 GMT",
+    "last_modified": "Wed, 03 May 2017 03:07:41 GMT",
+    "bytes": 89790,
+    "sha256": "4c055570072bb63cd6c129590f5bd8beaf1c5be4f639455d7ef539ad846a3fe6",
+    "rows": 2254,
+    "duplicates": 240,
+    "conflicts": 240,
+    "norad": 26536,
+    "valid": 2014,
+    "first": "2000-09-21T14:51:47.704896+00:00",
+    "last": "2004-12-31T07:19:05.375712+00:00"
+  },
+  "landsat5.zip": {
+    "url": "https://celestrak.org/NORAD/archives/legacy/landsat5.zip",
+    "retrieved_utc": "2026-12-24T02:47:24.049865+00:00",
+    "server_date": "Thu, 24 Dec 2026 02:47:21 GMT",
+    "last_modified": "Wed, 03 May 2017 03:07:18 GMT",
+    "bytes": 605028,
+    "sha256": "0640d77f4cb20db72a176f9d046f2e8dbd674ba1a5a351cb50d08560abf82ecb",
+    "rows": 15505,
+    "duplicates": 1458,
+    "conflicts": 1449,
+    "invalid": 2,
+    "bad_pair": 1,
+    "norad": 14780,
+    "valid": 14044,
+    "first": "1984-03-01T20:38:07.445760+00:00",
+    "last": "2004-12-31T18:17:44.874816+00:00"
+  },
+  "weather.csv": {
+    "url": "https://celestrak.org/SpaceData/SW-All.csv",
+    "retrieved_utc": "2026-12-24T02:47:25.894492+00:00",
+    "server_date": "Thu, 24 Dec 2026 02:47:22 GMT",
+    "last_modified": "Thu, 24 Dec 2026 02:31:27 GMT",
+    "bytes": 2898509,
+    "sha256": "3c9b6829dfbc5221f3b6297de1e6dfd8ad3db3405b1db8dad9b9798ee8eeb9a2",
+    "rows": 25507,
+    "first": "1957-10-01",
+    "last": "2041-10-01"
+  },
+  "active.csv": {
+    "url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=csv",
+    "retrieved_utc": "2026-12-24T02:47:27.354562+00:00",
+    "server_date": "Thu, 24 Dec 2026 02:47:24 GMT",
+    "last_modified": null,
+    "bytes": 2524299,
+    "sha256": "0f3a9132e2649d7ca0a526063564ef51cc53cf0323b223d6ab0e6cfc009f7405",
+    "rows": 16977,
+    "first": "2026-11-26T11:15:10.525248",
+    "last": "2026-12-25T18:43:02.978112",
+    "unique_ids": 16977
+  },
+  "cosmos-2251-debris.csv": {
+    "url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=cosmos-2251-debris&FORMAT=csv",
+    "retrieved_utc": "2026-12-24T02:47:28.052236+00:00",
+    "server_date": "Thu, 24 Dec 2026 02:47:25 GMT",
+    "last_modified": null,
+    "bytes": 89184,
+    "sha256": "9c203efe784cdc7c9119c5f166bd8058a79d67373bc4b8a01754d287b8f8ebc7",
+    "rows": 580,
+    "first": "2026-11-30T07:20:25.100448",
+    "last": "2026-12-23T20:48:05.726016",
+    "unique_ids": 580
+  }
+}

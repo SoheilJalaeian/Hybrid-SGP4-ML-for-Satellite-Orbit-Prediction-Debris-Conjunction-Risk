@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "split_fractions": [0.7, 0.15, 0.15],
+  "radius_km": 6371.0,
+  "forecast": {
+    "start": "2001-01-01", "end_exclusive": "2004-01-01",
+    "lead_hours": [18, 24, 30], "weather_lag_days": 2,
+    "max_p90_increase": 0.05, "ridge_below": 300, "ridge_alpha": 1.0,
+    "block_days": 7, "resamples": 2000,
+    "boost": {"loss": "absolute_error", "max_iter": 100, "max_leaf_nodes": 15,
+              "learning_rate": 0.05, "early_stopping": false}
+  },
+  "risk": {
+    "early_days": 2, "final_days": 1, "log10_threshold": -6,
+    "folds": 5, "logistic": {"class_weight": "balanced", "max_iter": 1000, "alpha": 1.0}
+  },
+  "catalog": {
+    "sizes": {"active": 1500, "cosmos-2251-debris": 500},
+    "max_age_days": 7, "bands_km": [200, 2000, 50],
+    "duration_s": 21600, "step_s": 20, "chunk": 60, "threshold_km": 10,
+    "speed_bound_kms": 17, "refine_tol_s": 0.0001, "check_step_s": 0.05, "check_pairs": 5
+  }
+}

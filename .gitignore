@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+pytest-cache-files-*/
+data/
+replay*/
+outputs/models/
+outputs/*.csv
+outputs/run.json
+.mpl/
+*.part
