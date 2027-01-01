@@ -1,10 +1,15 @@
 """Immutable input cache and source provenance."""
 import hashlib
 import json
+import os
+import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
 RAW = Path("data/raw")
+# Zenodo record 4463683, re-downloaded and matched to outputs/sources.json.
+ESA_SIZE = 221128642
+ESA_SHA256 = "df1500146705305006ea506eeccc97f5c2e9593928d6650c503c4f5b5529d0bb"
 ESA_MD5 = "d19dc8875229f2f6893253c38adddc87"
 BASE = "https://celestrak.org/"
 HISTORY = {"noaa-15": 25338, "noaa-16": 26536, "landsat5": 14780}
@@ -33,6 +38,42 @@ def save(path, obj):
     tmp.replace(path)
 
 
+def verify_esa(path, sha):
+    if path.stat().st_size != ESA_SIZE or sha != ESA_SHA256:
+        raise ValueError("ESA archive size or SHA-256 mismatch")
+
+
+def download(name, url, file):
+    import requests
+
+    fixed = name == "esa.zip"
+    with tempfile.TemporaryDirectory(dir=file.parent) as folder:
+        tmp = Path(folder) / "pending"
+        total = 0
+        sha = hashlib.sha256()
+        with requests.get(url, headers={"Accept-Encoding": "gzip"},
+                          allow_redirects=fixed, stream=True, timeout=(20, 180)) as r:
+            if r.status_code != 200:
+                raise RuntimeError(f"{url}: HTTP {r.status_code}. Stopping downloads.")
+            with tmp.open("xb") as writer:
+                for chunk in r.iter_content(1024 * 256):
+                    total += len(chunk)
+                    if fixed and total > ESA_SIZE:
+                        raise ValueError("ESA archive exceeds expected size")
+                    sha.update(chunk)
+                    writer.write(chunk)
+            meta = dict(url=url, retrieved_utc=now(), server_date=r.headers.get("Date"),
+                        last_modified=r.headers.get("Last-Modified"), bytes=total,
+                        sha256=sha.hexdigest())
+        if fixed:
+            verify_esa(tmp, meta["sha256"])
+            meta["md5"] = digest(tmp, "md5")
+            if meta["md5"] != ESA_MD5:
+                raise ValueError("Archive differs from the published Zenodo MD5")
+        os.link(tmp, file)
+        return meta
+
+
 def cache(fetch=False, only=None):
     RAW.mkdir(parents=True, exist_ok=True)
     path = RAW / "manifest.json"
@@ -42,29 +83,16 @@ def cache(fetch=False, only=None):
             continue
         file = RAW / name
         if name in manifest:
-            if manifest[name]["url"] != url or digest(file) != manifest[name]["sha256"]:
+            sha = digest(file)
+            if name == "esa.zip":
+                verify_esa(file, sha)
+            if manifest[name]["url"] != url or sha != manifest[name]["sha256"]:
                 raise ValueError(f"Cache provenance mismatch: {file}")
             continue
         if not fetch or file.exists():
             raise FileNotFoundError(f"Missing verified cache entry: {file}")
-        import requests
         print("Downloading", url, flush=True)
-        tmp = file.with_suffix(".part")
-        with requests.get(url, headers={"Accept-Encoding": "gzip"},
-                          allow_redirects=name == "esa.zip", stream=True, timeout=(20, 180)) as r:
-            if r.status_code != 200:
-                raise RuntimeError(f"{url}: HTTP {r.status_code}. Stopping downloads.")
-            with tmp.open("wb") as writer:
-                for chunk in r.iter_content(1024 * 256):
-                    writer.write(chunk)
-            meta = dict(url=url, retrieved_utc=now(), server_date=r.headers.get("Date"),
-                        last_modified=r.headers.get("Last-Modified"), bytes=tmp.stat().st_size,
-                        sha256=digest(tmp))
-        if name == "esa.zip":
-            meta["md5"] = digest(tmp, "md5")
-            if meta["md5"] != ESA_MD5:
-                raise ValueError("Archive differs from the published Zenodo MD5")
-        tmp.replace(file)
+        meta = download(name, url, file)
         manifest[name] = meta
         save(path, manifest)
         print(name, meta, flush=True)

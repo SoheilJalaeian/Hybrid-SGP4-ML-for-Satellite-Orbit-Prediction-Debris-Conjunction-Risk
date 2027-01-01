@@ -38,13 +38,18 @@ The first build downloads about 228 MB. Fetch reuses existing verified files. It
 
 Offline replay verifies input SHA-256 hashes, uses the saved configuration, snapshot, event splits and sampled IDs, and checks every saved forecast assignment against the calendar cuts. It retrains from the original inputs, compares counts and identifiers exactly, and checks floating-point metrics with absolute and relative tolerance of 1e-9. The CLI also reports whether all six CSV hashes match. The integration tests compare all six tables, block socket connections and DNS during replay, and run only after the initial build. Run `--offline --config config.json --out replay-new` without `--replay` to experiment on the same cache. Use a separate output folder for each variant.
 
+CI exercises the offline replay command with synthetic inputs, deterministic
+stand-ins for the three analyses and network access blocked by the test. It
+also runs the offline numerical method tests. The full historical replay test
+requires the preserved local cache and run outputs described above.
+
 ## Sources and checks
 
 | Input | Identification and use |
 |---|---|
 | [CelesTrak historical archives](https://celestrak.org/NORAD/archives/) | [NOAA 15](https://celestrak.org/NORAD/archives/legacy/noaa-15.zip) 25338, [NOAA 16](https://celestrak.org/NORAD/archives/legacy/noaa-16.zip) 26536 and [Landsat 5](https://celestrak.org/NORAD/archives/legacy/landsat5.zip) 14780. Actual archived two-line elements. |
 | [CelesTrak space weather](https://celestrak.org/SpaceData/SW-All.csv) | [Format and sources](https://celestrak.org/SpaceData/SpaceWx-format.php). The file contains both historical and predicted dates. Only historical dates two UTC days before the origin supply daily Ap and observed F10.7. |
-| [ESA Collision Avoidance Challenge v1](https://doi.org/10.5281/zenodo.4463683) | Thomas Uriot, Dario Izzo, Jose Martinez-Heras, Francesca Letizia, Jan Siminski and Klaus Merz (2021), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The derived event tables filter and aggregate anonymized 2015–2019 messages, add splits and predictions, and use only the nested training CSV. The download must match Zenodo MD5 `d19dc8875229f2f6893253c38adddc87`. [Field dictionary](https://live.kelvins.esa.int/collision-avoidance-challenge/data/) and [benchmark paper, §4.1](https://arxiv.org/pdf/2008.03069). |
+| [ESA Collision Avoidance Challenge v1](https://doi.org/10.5281/zenodo.4463683) | Thomas Uriot, Dario Izzo, Jose Martinez-Heras, Francesca Letizia, Jan Siminski and Klaus Merz (2021), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The derived event tables filter and aggregate anonymized 2015–2019 messages, add splits and predictions, and use only the nested training CSV. The archive must match 221,128,642 bytes and SHA-256 `df1500146705305006ea506eeccc97f5c2e9593928d6650c503c4f5b5529d0bb` on download and cache reuse. The download must also match Zenodo MD5 `d19dc8875229f2f6893253c38adddc87`. [Field dictionary](https://live.kelvins.esa.int/collision-avoidance-challenge/data/) and [benchmark paper, §4.1](https://arxiv.org/pdf/2008.03069). |
 | [Active group](https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=csv) and [COSMOS 2251 debris](https://celestrak.org/NORAD/elements/gp.php?GROUP=cosmos-2251-debris&FORMAT=csv) | CelesTrak [GP CSV](https://celestrak.org/NORAD/documentation/gp-data-formats.php) preserves six-digit IDs. The snapshot is the later of the two local download completion times. Group names describe these lists, with no independent assessment of activity. |
 | [Python SGP4](https://pypi.org/project/sgp4/) | WGS-72 defaults, TEME Cartesian positions in km, velocities in km/s and split Julian dates. The test uses satellite 00005 at epoch and +360 minutes from [Vallado et al., AIAA 2006-6753](https://celestrak.org/publications/AIAA/2006-6753/), files `SGP4-VER.TLE` and `tcppver.out`, with a 0.001 km tolerance. |
 
