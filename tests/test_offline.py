@@ -24,7 +24,7 @@ def test_archive_gate(tmp_path, monkeypatch):
     monkeypatch.setattr(data, "ESA_SIZE", 4)
     monkeypatch.setattr(data, "ESA_SHA256", hashlib.sha256(b"good").hexdigest())
     monkeypatch.setattr(data, "ESA_MD5", hashlib.md5(b"good").hexdigest())
-    response = MagicMock(status_code=200)
+    response = MagicMock(status_code=200, headers={})
     response.__enter__.return_value = response
     monkeypatch.setattr(requests, "get", lambda *args, **kwargs: response)
     for payload in (b"goo", b"good!", b"fake"):
